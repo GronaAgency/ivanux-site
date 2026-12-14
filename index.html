@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ivan Anisimov, fractional product designer for mobile apps</title>
+<meta name="description" content="I join your team part-time and own product design end to end: UX audits, user flows, UI, design systems and developer handoff for iOS and Android apps.">
+<meta property="og:title" content="Ivan Anisimov, fractional product designer for mobile apps">
+<meta property="og:description" content="One senior designer for your app, a few days a week, without a full-time hire.">
+<meta property="og:image" content="https://ivanux.com/img/6-lessons.jpg">
+<meta property="og:url" content="https://ivanux.com/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://ivanux.com/">
+<link rel="icon" href="img/ivan.jpg">
+<style>
+  :root {
+    --paper: #ffffff;
+    --ink: #000000;
+    --muted: #5f6368;
+    --line: #e7e7e9;
+    --surface: #f5f5f7;
+    --radius-l: 22px;
+    --radius-m: 14px;
+    --font: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Helvetica Neue", "Segoe UI", Roboto, Arial, sans-serif;
+    --font-display: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Helvetica Neue", "Segoe UI", Roboto, Arial, sans-serif;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+  body {
+    margin: 0;
+    background: var(--paper);
+    color: var(--ink);
+    font: 17px/1.55 var(--font);
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+  img { display: block; max-width: 100%; height: auto; }
+  a { color: inherit; }
+  a:focus-visible, button:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; border-radius: 6px; }
+
+  .wrap { max-width: 1440px; margin: 0 auto; padding: 0 24px; }
+  .col { max-width: 620px; margin: 0 auto; padding: 0 24px; }
+
+  /* Header */
+  .top { display: flex; align-items: center; justify-content: space-between; height: 72px; }
+  .top .name { font-weight: 600; text-decoration: none; letter-spacing: -0.01em; }
+  .top nav { display: flex; gap: 28px; align-items: center; font-size: 15px; }
+  .top nav a:not(.btn) { text-decoration: none; color: var(--muted); }
+  .top nav a:not(.btn):hover { color: var(--ink); }
+  @media (max-width: 700px) { .top nav .hide-s { display: none; } }
+
+  /* Buttons */
+  .btn {
+    display: inline-flex; align-items: center; justify-content: center;
+    height: 48px; padding: 0 22px; border-radius: 999px;
+    font: 600 16px/1 var(--font); text-decoration: none; letter-spacing: -0.005em;
+    transition: background-color .15s ease, color .15s ease;
+  }
+  .btn-primary { background: var(--ink); color: var(--paper); }
+  .btn-primary:hover { background: #2b2b2e; }
+  .btn-secondary { background: var(--surface); color: var(--ink); }
+  .btn-secondary:hover { background: #ebebee; }
+  .top .btn { height: 38px; padding: 0 16px; font-size: 14px; }
+  .actions { display: flex; flex-wrap: wrap; gap: 10px; }
+
+  /* Hero */
+  .hero { padding: 96px 0 72px; }
+  .hero .col { max-width: 780px; }
+  .hero h1 {
+    font: 600 clamp(2.5rem, 6vw, 3.9rem)/1.04 var(--font-display);
+    letter-spacing: -0.04em; margin: 0 0 22px;
+  }
+  .hero .lede { font-size: 20px; line-height: 1.5; color: var(--muted); margin: 0 0 28px; max-width: 34em; }
+  .who { display: flex; align-items: center; gap: 14px; margin: 0 0 32px; }
+  .who img { width: 52px; height: 52px; border-radius: 50%; object-fit: cover; }
+  .who p { margin: 0; font-size: 15px; line-height: 1.4; }
+  .who span { color: var(--muted); }
+  .proof { margin: 26px 0 0; font-size: 15px; color: var(--muted); }
+
+  /* Work */
+  .work { padding: 8px 0 120px; }
+  .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+  @media (max-width: 1000px) { .grid { grid-template-columns: 1fr 1fr; } }
+  @media (max-width: 680px) { .grid { grid-template-columns: 1fr; } }
+  .case img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: var(--radius-l); background: var(--surface); }
+  .case h3 { font: 600 18px/1.3 var(--font); letter-spacing: -0.01em; margin: 16px 0 2px; }
+  .case .kind { margin: 0 0 8px; font-size: 15px; color: var(--muted); }
+  .case p { margin: 0; font-size: 15px; line-height: 1.55; max-width: 34em; }
+
+  /* Text sections */
+  section.text { padding: 0 0 112px; }
+  h2 {
+    font: 600 clamp(1.7rem, 3.4vw, 2.2rem)/1.15 var(--font-display);
+    letter-spacing: -0.03em; margin: 0 0 18px;
+  }
+  .section-intro { color: var(--muted); margin: 0 0 26px; }
+  .list { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); }
+  .list li { padding: 16px 0; border-bottom: 1px solid var(--line); }
+  .aside { margin: 22px 0 0; }
+
+  .stats { display: grid; grid-template-columns: repeat(4, auto); justify-content: start; gap: 12px 36px; margin: 28px 0 0; }
+  @media (max-width: 560px) { .stats { grid-template-columns: repeat(2, auto); } }
+  .stats div { font-size: 14px; color: var(--muted); line-height: 1.35; }
+  .stats strong { display: block; font: 600 28px/1.1 var(--font-display); letter-spacing: -0.03em; color: var(--ink); }
+
+  /* Closing */
+  .closing { background: var(--surface); border-radius: 32px; padding: 72px 24px; margin: 0 0 24px; }
+  .closing .col { text-align: center; }
+  .closing h2 { margin-bottom: 14px; }
+  .closing p { color: var(--muted); margin: 0 0 28px; }
+  .closing .actions { justify-content: center; }
+  .closing .btn-secondary { background: var(--paper); }
+  .closing .btn-secondary:hover { background: #ffffffcc; }
+
+  footer { display: flex; flex-wrap: wrap; gap: 8px 24px; justify-content: space-between; padding: 28px 0 40px; font-size: 14px; color: var(--muted); }
+  footer nav { display: flex; gap: 20px; }
+  footer a { text-decoration: none; }
+  footer a:hover { color: var(--ink); }
+
+  /* Floating call button */
+  .float {
+    position: fixed; left: 20px; bottom: 20px; z-index: 10;
+    display: inline-flex; align-items: center; gap: 10px;
+    padding: 6px 18px 6px 6px; border-radius: 999px;
+    background: var(--ink); color: var(--paper); text-decoration: none;
+    font: 600 15px/1 var(--font);
+    box-shadow: 0 6px 24px rgba(0,0,0,.18);
+  }
+  .float img { width: 34px; height: 34px; border-radius: 50%; object-fit: cover; }
+  @media (max-width: 560px) { .float { left: 12px; bottom: 12px; } }
+</style>
+</head>
+<body>
+
+<div class="wrap">
+  <header class="top">
+    <a class="name" href="#top">Ivan Anisimov</a>
+    <nav aria-label="Main">
+      <a class="hide-s" href="#work">Work</a>
+      <a class="hide-s" href="#how">How I work</a>
+      <a class="hide-s" href="#about">About</a>
+      <a class="btn btn-primary" href="TODO-booking-link">Book a call</a>
+    </nav>
+  </header>
+</div>
+
+<main id="top">
+  <section class="hero">
+    <div class="col">
+      <h1>Fractional product designer for mobile apps</h1>
+      <p class="lede">I join your team part-time and own product design end to end: UX audits, user flows, UI, design systems and developer handoff.</p>
+      <div class="who">
+        <img src="img/ivan.jpg" alt="Ivan Anisimov" width="52" height="52">
+        <p>Ivan Anisimov<br><span>Based in Europe, with 4+ hours of overlap with US time zones</span></p>
+      </div>
+      <div class="actions">
+        <a class="btn btn-primary" href="TODO-booking-link">Book an intro call</a>
+        <a class="btn btn-secondary" href="#work">See work</a>
+      </div>
+      <p class="proof">Top Rated Plus on Upwork, with 99% Job Success across 151 jobs.</p>
+    </div>
+  </section>
+
+  <section class="work" id="work" aria-labelledby="work-title">
+    <div class="wrap">
+      <h2 id="work-title" class="visually-hidden" style="position:absolute;left:-9999px">Selected work</h2>
+      <div class="grid">
+        <article class="case">
+          <img src="img/firestock.jpg" alt="FireStock app welcome screen on an iPhone" width="1400" height="964" loading="eager">
+          <h3>FireStock</h3>
+          <p class="kind">Firehouse operations app for iOS and Android, for a US founder</p>
+          <p>Product design and delivery for a first-time founder, from kick-off to a release build: inventory with barcode scanning and low-stock alerts, shared meals and shopping lists, station finances and subscriptions. Shipped in 7 paid milestones, with design handed off to a Flutter team.</p>
+        </article>
+        <article class="case">
+          <img src="img/6-lessons.jpg" alt="6 Lessons meditation app home screen on an iPhone" width="1400" height="934" loading="lazy">
+          <h3>6 Lessons</h3>
+          <p class="kind">Meditation app</p>
+          <p>A teacher's program turned into a product: discovery, a requirement model, user flows, wireframes and 226 high-fidelity screens, plus a design system for handoff.</p>
+        </article>
+        <article class="case">
+          <img src="img/shiftolic.jpg" alt="Shiftolic marketplace screen on an iPhone" width="1400" height="934" loading="lazy">
+          <h3>Shiftolic</h3>
+          <p class="kind">Healthcare staffing platform</p>
+          <p>One product across a mobile app, a web app and an admin dashboard for locum medical staff, from a UX audit to a UI kit.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="text" id="gets" aria-labelledby="gets-title">
+    <div class="col">
+      <h2 id="gets-title">One senior designer, a few days a week, without a full-time hire</h2>
+      <p class="section-intro">What your team gets:</p>
+      <ul class="list">
+        <li>A UX audit of your current app, with a priority list of fixes</li>
+        <li>User flows and information architecture for new features</li>
+        <li>Onboarding and paywall screens</li>
+        <li>UI and a design system in Figma that your developers can build from</li>
+        <li>Handoff with a Loom walkthrough, then design QA on the build</li>
+      </ul>
+      <p class="aside">Your app is live and you're not sure what to fix first? Start with the UX audit.</p>
+    </div>
+  </section>
+
+  <section class="text" id="how" aria-labelledby="how-title">
+    <div class="col">
+      <h2 id="how-title">How I work</h2>
+      <ul class="list">
+        <li>Fractional or part-time contract</li>
+        <li>Remote, based in Europe (CET), with 4+ hours of overlap with US time zones</li>
+        <li>Async-first, with a Loom walkthrough for every handoff</li>
+        <li>You work with me directly. Grona is the name of my design practice.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="text" id="about" aria-labelledby="about-title">
+    <div class="col">
+      <h2 id="about-title">About</h2>
+      <p>I'm Ivan Anisimov. For 12 years I've designed digital products for founders, and for the last 4 years mostly iOS and Android apps for startups. I hold a Master of Design in Visual Design and work in English.</p>
+      <div class="stats">
+        <div><strong>12</strong>years designing</div>
+        <div><strong>151</strong>jobs on Upwork</div>
+        <div><strong>99%</strong>Job Success</div>
+        <div><strong>96</strong>client reviews</div>
+      </div>
+    </div>
+  </section>
+
+  <div class="wrap">
+    <section class="closing" id="contact" aria-labelledby="contact-title">
+      <div class="col">
+        <h2 id="contact-title">Have a mobile app that needs design help a few days a week?</h2>
+        <p>Tell me about your product and where it is now.</p>
+        <div class="actions">
+          <a class="btn btn-primary" href="TODO-booking-link">Book an intro call</a>
+          <a class="btn btn-secondary" href="TODO-linkedin-link">Message me on LinkedIn</a>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      <span>© 2026 Ivan Anisimov</span>
+      <nav aria-label="Elsewhere">
+        <a href="TODO-linkedin-link">LinkedIn</a>
+      </nav>
+    </footer>
+  </div>
+</main>
+
+<a class="float" href="TODO-booking-link"><img src="img/ivan.jpg" alt="" width="34" height="34">Book a call</a>
+
+</body>
+</html>
