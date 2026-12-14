@@ -12,244 +12,241 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="canonical" href="https://ivanux.com/">
 <link rel="icon" href="img/ivan.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500&display=swap" rel="stylesheet">
 <style>
   :root {
     --paper: #ffffff;
-    --ink: #000000;
-    --muted: #5f6368;
-    --line: #e7e7e9;
-    --surface: #f5f5f7;
-    --radius-l: 22px;
-    --radius-m: 14px;
-    --font: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Helvetica Neue", "Segoe UI", Roboto, Arial, sans-serif;
-    --font-display: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Helvetica Neue", "Segoe UI", Roboto, Arial, sans-serif;
+    --ink: #171717;
+    --muted: #6b6b6b;
+    --card: #f2f2f1;
+    --line: #e8e8e6;
+    --col: 400px;
+    --font: "Inter Tight", -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif;
   }
   * { box-sizing: border-box; }
   html { scroll-behavior: smooth; }
-  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
   body {
-    margin: 0;
-    background: var(--paper);
-    color: var(--ink);
-    font: 17px/1.55 var(--font);
+    margin: 0; background: var(--paper); color: var(--ink);
+    font: 400 16px/24px var(--font); letter-spacing: -0.1px;
     -webkit-font-smoothing: antialiased;
-    text-rendering: optimizeLegibility;
   }
   img { display: block; max-width: 100%; height: auto; }
-  a { color: inherit; }
-  a:focus-visible, button:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; border-radius: 6px; }
+  a { color: inherit; text-decoration: none; }
+  p { margin: 0; }
+  a:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; border-radius: 8px; }
 
-  .wrap { max-width: 1440px; margin: 0 auto; padding: 0 24px; }
-  .col { max-width: 620px; margin: 0 auto; padding: 0 24px; }
+  .col { width: 100%; max-width: calc(var(--col) + 40px); margin: 0 auto; padding: 0 20px; }
+  .muted { color: var(--muted); }
+  .small { font-size: 14px; line-height: 19.6px; letter-spacing: 0; }
 
   /* Header */
-  .top { display: flex; align-items: center; justify-content: space-between; height: 72px; }
-  .top .name { font-weight: 600; text-decoration: none; letter-spacing: -0.01em; }
-  .top nav { display: flex; gap: 28px; align-items: center; font-size: 15px; }
-  .top nav a:not(.btn) { text-decoration: none; color: var(--muted); }
-  .top nav a:not(.btn):hover { color: var(--ink); }
-  @media (max-width: 700px) { .top nav .hide-s { display: none; } }
+  .top { display: flex; justify-content: space-between; align-items: center; padding-top: 19px; }
+  .top .name { font-weight: 500; line-height: 20.8px; }
+  .top nav { display: flex; gap: 20px; }
+  .top nav a { font-size: 14px; color: var(--muted); }
+  .top nav a:hover { color: var(--ink); }
 
   /* Buttons */
   .btn {
     display: inline-flex; align-items: center; justify-content: center;
-    height: 48px; padding: 0 22px; border-radius: 999px;
-    font: 600 16px/1 var(--font); text-decoration: none; letter-spacing: -0.005em;
-    transition: background-color .15s ease, color .15s ease;
+    height: 45px; padding: 12px 20px; border-radius: 100px;
+    font: 500 15px/1 var(--font); letter-spacing: -0.1px; white-space: nowrap;
+    transition: background-color .15s ease, box-shadow .15s ease;
   }
-  .btn-primary { background: var(--ink); color: var(--paper); }
-  .btn-primary:hover { background: #2b2b2e; }
-  .btn-secondary { background: var(--surface); color: var(--ink); }
-  .btn-secondary:hover { background: #ebebee; }
-  .top .btn { height: 38px; padding: 0 16px; font-size: 14px; }
+  .btn-dark { background: var(--ink); color: #fff; }
+  .btn-dark:hover { background: #333; }
+  .btn-light { background: #fff; color: var(--ink); box-shadow: inset 0 0 0 1px var(--line); }
+  .btn-light:hover { box-shadow: inset 0 0 0 1px #cfcfcc; }
   .actions { display: flex; flex-wrap: wrap; gap: 10px; }
 
   /* Hero */
-  .hero { padding: 96px 0 72px; }
-  .hero .col { max-width: 780px; }
-  .hero h1 {
-    font: 600 clamp(2.5rem, 6vw, 3.9rem)/1.04 var(--font-display);
-    letter-spacing: -0.04em; margin: 0 0 22px;
-  }
-  .hero .lede { font-size: 20px; line-height: 1.5; color: var(--muted); margin: 0 0 28px; max-width: 34em; }
-  .who { display: flex; align-items: center; gap: 14px; margin: 0 0 32px; }
-  .who img { width: 52px; height: 52px; border-radius: 50%; object-fit: cover; }
-  .who p { margin: 0; font-size: 15px; line-height: 1.4; }
-  .who span { color: var(--muted); }
-  .proof { margin: 26px 0 0; font-size: 15px; color: var(--muted); }
+  .hero { padding-top: 98px; }
+  h1 { font: 500 36px/1.04 var(--font); letter-spacing: -1.8px; margin: 0; }
+  .byline { display: flex; align-items: center; gap: 10px; margin: 26px 0 32px; color: var(--muted); }
+  .byline img { width: 32px; height: 32px; border-radius: 50%; object-fit: cover; }
 
-  /* Work */
-  .work { padding: 8px 0 120px; }
-  .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
-  @media (max-width: 1000px) { .grid { grid-template-columns: 1fr 1fr; } }
-  @media (max-width: 680px) { .grid { grid-template-columns: 1fr; } }
-  .case img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: var(--radius-l); background: var(--surface); }
-  .case h3 { font: 600 18px/1.3 var(--font); letter-spacing: -0.01em; margin: 16px 0 2px; }
-  .case .kind { margin: 0 0 8px; font-size: 15px; color: var(--muted); }
-  .case p { margin: 0; font-size: 15px; line-height: 1.55; max-width: 34em; }
+  /* Section labels */
+  .label { display: flex; align-items: center; gap: 8px; font: 500 15px/19.5px var(--font); letter-spacing: 0; margin: 0; }
+  .label::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: var(--ink); }
+  .section { padding-top: 95px; }
 
-  /* Text sections */
-  section.text { padding: 0 0 112px; }
-  h2 {
-    font: 600 clamp(1.7rem, 3.4vw, 2.2rem)/1.15 var(--font-display);
-    letter-spacing: -0.03em; margin: 0 0 18px;
-  }
-  .section-intro { color: var(--muted); margin: 0 0 26px; }
-  .list { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); }
-  .list li { padding: 16px 0; border-bottom: 1px solid var(--line); }
-  .aside { margin: 22px 0 0; }
+  /* Projects */
+  .projects { padding: 0 32px; margin-top: 40px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 40px 16px; }
+  .project img { width: 100%; aspect-ratio: 1 / 1; object-fit: cover; border-radius: 12px; background: var(--card); }
+  .project .meta { display: flex; justify-content: space-between; gap: 16px; margin-top: 11px; }
+  .project h3 { font: 500 14px/19.6px var(--font); letter-spacing: 0; margin: 0; }
+  .project p { font-size: 14px; line-height: 19.6px; letter-spacing: 0; }
 
-  .stats { display: grid; grid-template-columns: repeat(4, auto); justify-content: start; gap: 12px 36px; margin: 28px 0 0; }
-  @media (max-width: 560px) { .stats { grid-template-columns: repeat(2, auto); } }
-  .stats div { font-size: 14px; color: var(--muted); line-height: 1.35; }
-  .stats strong { display: block; font: 600 28px/1.1 var(--font-display); letter-spacing: -0.03em; color: var(--ink); }
+  /* About */
+  .about h2 { font: 500 26px/1.08 var(--font); letter-spacing: -1.2px; margin: 35px 0 16px; }
+  .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; margin-top: 32px; }
+  .stats strong { display: block; font: 400 28px/1.1 var(--font); letter-spacing: -0.8px; margin-bottom: 2px; }
 
-  /* Closing */
-  .closing { background: var(--surface); border-radius: 32px; padding: 72px 24px; margin: 0 0 24px; }
-  .closing .col { text-align: center; }
-  .closing h2 { margin-bottom: 14px; }
-  .closing p { color: var(--muted); margin: 0 0 28px; }
-  .closing .actions { justify-content: center; }
-  .closing .btn-secondary { background: var(--paper); }
-  .closing .btn-secondary:hover { background: #ffffffcc; }
+  /* Testimonials */
+  .quotes { margin-top: 43px; overflow: hidden;
+    -webkit-mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent);
+            mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent); }
+  .track { display: flex; gap: 12px; width: max-content; padding: 0 12px; animation: drift 60s linear infinite; }
+  .quotes:hover .track { animation-play-state: paused; }
+  @keyframes drift { to { transform: translateX(-50%); } }
+  @media (prefers-reduced-motion: reduce) { .track { animation: none; } .quotes { overflow-x: auto; } }
+  .quote { margin: 0; width: 320px; min-height: 280px; padding: 24px; border-radius: 18px; background: var(--card);
+    display: flex; flex-direction: column; justify-content: space-between; gap: 24px; }
+  .quote blockquote { margin: 0; font: 400 20px/28px var(--font); letter-spacing: -0.3px; }
+  .quote figcaption { display: flex; align-items: center; gap: 12px; padding-top: 16px; border-top: 1px solid #e2e2df; }
+  .quote .mono { width: 40px; height: 40px; border-radius: 50%; background: #e2e2df; display: grid; place-items: center; font-weight: 500; flex: none; }
+  .quote .who { font-weight: 500; line-height: 20.8px; }
 
-  footer { display: flex; flex-wrap: wrap; gap: 8px 24px; justify-content: space-between; padding: 28px 0 40px; font-size: 14px; color: var(--muted); }
+  /* Services */
+  .offer { margin-top: 44px; background: var(--ink); color: #fff; border-radius: 18px; padding: 22px; }
+  .tag { display: inline-block; padding: 5px 10px; border-radius: 100px; background: rgba(255,255,255,.12); }
+  .offer .title { font-weight: 500; line-height: 20.8px; margin-top: 18px; }
+  .offer .big { font: 500 32px/1.12 var(--font); letter-spacing: -0.9px; margin-top: 2px; }
+  .offer .desc { margin: 16px 0; }
+  .offer .btn { width: 100%; background: #fff; color: var(--ink); }
+  .offer .btn:hover { background: #ececec; }
+  .rows { margin-top: 24px; display: grid; gap: 10px; }
+  .row { display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 4px 0; }
+  .row .t { font-weight: 500; font-size: 15px; line-height: 20px; }
+  .row svg { flex: none; }
+  .row:hover .t { text-decoration: underline; text-underline-offset: 3px; }
+
+  /* Contact */
+  .contact { padding-top: 106px; }
+  .sign { display: flex; align-items: center; gap: 12px; margin: 26px 0 24px; }
+  .sign img { width: 40px; height: 40px; border-radius: 50%; object-fit: cover; }
+  .sign .n { font: 400 28px/1 var(--font); letter-spacing: -0.8px; }
+
+  footer { display: flex; justify-content: space-between; gap: 16px; margin-top: 98px; padding: 22px 0 40px; border-top: 1px solid var(--line); }
   footer nav { display: flex; gap: 20px; }
-  footer a { text-decoration: none; }
   footer a:hover { color: var(--ink); }
 
-  /* Floating call button */
+  /* Floating button */
   .float {
-    position: fixed; left: 20px; bottom: 20px; z-index: 10;
-    display: inline-flex; align-items: center; gap: 10px;
-    padding: 6px 18px 6px 6px; border-radius: 999px;
-    background: var(--ink); color: var(--paper); text-decoration: none;
-    font: 600 15px/1 var(--font);
-    box-shadow: 0 6px 24px rgba(0,0,0,.18);
+    position: fixed; left: 24px; bottom: 24px; z-index: 10;
+    display: inline-flex; align-items: center; gap: 10px; height: 46px;
+    padding: 10px 18px 10px 10px; border-radius: 100px;
+    background: var(--ink); color: #fff; font: 500 15px/1 var(--font);
+    box-shadow: 0 8px 24px rgba(0,0,0,.18);
   }
-  .float img { width: 34px; height: 34px; border-radius: 50%; object-fit: cover; }
-  @media (max-width: 560px) { .float { left: 12px; bottom: 12px; } }
+  .float img { width: 26px; height: 26px; border-radius: 50%; object-fit: cover; }
+
+  @media (max-width: 1000px) { .projects { grid-template-columns: 1fr 1fr; padding: 0 20px; } }
+  @media (max-width: 640px) {
+    .projects { grid-template-columns: 1fr; }
+    .hero { padding-top: 72px; }
+    .float { left: 12px; bottom: 12px; }
+  }
 </style>
 </head>
 <body>
 
-<div class="wrap">
-  <header class="top">
-    <a class="name" href="#top">Ivan Anisimov</a>
-    <nav aria-label="Main">
-      <a class="hide-s" href="#work">Work</a>
-      <a class="hide-s" href="#how">How I work</a>
-      <a class="hide-s" href="#about">About</a>
-      <a class="btn btn-primary" href="TODO-booking-link">Book a call</a>
-    </nav>
-  </header>
-</div>
+<header class="col top">
+  <a class="name" href="#top">Ivan Anisimov</a>
+  <nav aria-label="Main">
+    <a href="#work">Work</a>
+    <a href="#services">Services</a>
+  </nav>
+</header>
 
 <main id="top">
-  <section class="hero">
-    <div class="col">
-      <h1>Fractional product designer for mobile apps</h1>
-      <p class="lede">I join your team part-time and own product design end to end: UX audits, user flows, UI, design systems and developer handoff.</p>
-      <div class="who">
-        <img src="img/ivan.jpg" alt="Ivan Anisimov" width="52" height="52">
-        <p>Ivan Anisimov<br><span>Based in Europe, with 4+ hours of overlap with US time zones</span></p>
-      </div>
-      <div class="actions">
-        <a class="btn btn-primary" href="TODO-booking-link">Book an intro call</a>
-        <a class="btn btn-secondary" href="#work">See work</a>
-      </div>
-      <p class="proof">Top Rated Plus on Upwork, with 99% Job Success across 151 jobs.</p>
+  <section class="col hero">
+    <h1>Fractional product designer<br>for mobile apps.</h1>
+    <p class="byline"><img src="img/ivan.jpg" alt="" width="32" height="32">Ivan Anisimov, product designer, based in Europe</p>
+    <div class="actions">
+      <a class="btn btn-dark" href="TODO-booking-link">Book a call</a>
+      <a class="btn btn-light" href="#work">See projects</a>
     </div>
   </section>
 
-  <section class="work" id="work" aria-labelledby="work-title">
-    <div class="wrap">
-      <h2 id="work-title" class="visually-hidden" style="position:absolute;left:-9999px">Selected work</h2>
-      <div class="grid">
-        <article class="case">
-          <img src="img/firestock.jpg" alt="FireStock app welcome screen on an iPhone" width="1400" height="964" loading="eager">
-          <h3>FireStock</h3>
-          <p class="kind">Firehouse operations app for iOS and Android, for a US founder</p>
-          <p>Product design and delivery for a first-time founder, from kick-off to a release build: inventory with barcode scanning and low-stock alerts, shared meals and shopping lists, station finances and subscriptions. Shipped in 7 paid milestones, with design handed off to a Flutter team.</p>
-        </article>
-        <article class="case">
-          <img src="img/6-lessons.jpg" alt="6 Lessons meditation app home screen on an iPhone" width="1400" height="934" loading="lazy">
-          <h3>6 Lessons</h3>
-          <p class="kind">Meditation app</p>
-          <p>A teacher's program turned into a product: discovery, a requirement model, user flows, wireframes and 226 high-fidelity screens, plus a design system for handoff.</p>
-        </article>
-        <article class="case">
-          <img src="img/shiftolic.jpg" alt="Shiftolic marketplace screen on an iPhone" width="1400" height="934" loading="lazy">
-          <h3>Shiftolic</h3>
-          <p class="kind">Healthcare staffing platform</p>
-          <p>One product across a mobile app, a web app and an admin dashboard for locum medical staff, from a UX audit to a UI kit.</p>
-        </article>
-      </div>
+  <section class="section" id="work" aria-labelledby="work-title">
+    <div class="col"><h2 class="label" id="work-title">Recent projects</h2></div>
+    <div class="projects">
+      <article class="project">
+        <img src="img/firestock-sq.jpg" alt="FireStock app welcome screen on an iPhone" width="544" height="544">
+        <div class="meta"><h3>FireStock</h3><span class="small muted">2026</span></div>
+        <p class="muted">Mobile app</p>
+        <p>Firehouse operations app for a US founder. I led product design and delivery, from kick-off to a release build.</p>
+      </article>
+      <article class="project">
+        <img src="img/shiftolic.jpg" alt="Shiftolic marketplace screen on an iPhone" width="544" height="544" style="object-position: 52% 50%">
+        <div class="meta"><h3>Shiftolic</h3><span class="small muted">2026</span></div>
+        <p class="muted">Product</p>
+        <p>Healthcare staffing across a mobile app, a web app and an admin dashboard. From a UX audit to a UI kit.</p>
+      </article>
+      <article class="project">
+        <img src="img/6-lessons.jpg" alt="6 Lessons meditation app home screen on an iPhone" width="544" height="544" style="object-position: 42% 50%">
+        <div class="meta"><h3>6 Lessons</h3><span class="small muted">2026</span></div>
+        <p class="muted">Mobile app</p>
+        <p>A meditation app, from discovery and a requirement model to 226 high-fidelity screens and a design system.</p>
+      </article>
     </div>
   </section>
 
-  <section class="text" id="gets" aria-labelledby="gets-title">
-    <div class="col">
-      <h2 id="gets-title">One senior designer, a few days a week, without a full-time hire</h2>
-      <p class="section-intro">What your team gets:</p>
-      <ul class="list">
-        <li>A UX audit of your current app, with a priority list of fixes</li>
-        <li>User flows and information architecture for new features</li>
-        <li>Onboarding and paywall screens</li>
-        <li>UI and a design system in Figma that your developers can build from</li>
-        <li>Handoff with a Loom walkthrough, then design QA on the build</li>
-      </ul>
-      <p class="aside">Your app is live and you're not sure what to fix first? Start with the UX audit.</p>
+  <section class="col section about" id="about" aria-labelledby="about-title">
+    <p class="label" id="about-title">About</p>
+    <h2>One senior designer, a few days a week, without a full-time hire.</h2>
+    <p class="muted">I join your team part-time and own product design end to end: UX audits, user flows, UI, design systems and developer handoff. For 12 years I've designed digital products for founders, the last 4 mostly iOS and Android apps for startups. You work with me directly. Grona is the name of my design practice.</p>
+    <div class="stats">
+      <p><strong>12</strong><span class="small muted">years designing</span></p>
+      <p><strong>151</strong><span class="small muted">jobs on Upwork</span></p>
+      <p><strong>99%</strong><span class="small muted">Job Success</span></p>
     </div>
   </section>
 
-  <section class="text" id="how" aria-labelledby="how-title">
-    <div class="col">
-      <h2 id="how-title">How I work</h2>
-      <ul class="list">
-        <li>Fractional or part-time contract</li>
-        <li>Remote, based in Europe (CET), with 4+ hours of overlap with US time zones</li>
-        <li>Async-first, with a Loom walkthrough for every handoff</li>
-        <li>You work with me directly. Grona is the name of my design practice.</li>
-      </ul>
-    </div>
-  </section>
-
-  <section class="text" id="about" aria-labelledby="about-title">
-    <div class="col">
-      <h2 id="about-title">About</h2>
-      <p>I'm Ivan Anisimov. For 12 years I've designed digital products for founders, and for the last 4 years mostly iOS and Android apps for startups. I hold a Master of Design in Visual Design and work in English.</p>
-      <div class="stats">
-        <div><strong>12</strong>years designing</div>
-        <div><strong>151</strong>jobs on Upwork</div>
-        <div><strong>99%</strong>Job Success</div>
-        <div><strong>96</strong>client reviews</div>
+  <section class="section" aria-labelledby="quotes-title">
+    <div class="col"><h2 class="label" id="quotes-title">What clients say</h2></div>
+    <div class="quotes">
+      <div class="track">
+        <figure class="quote"><blockquote>“He consistently explained the reasoning behind his decisions rather than simply presenting finished screens.”</blockquote><figcaption><span class="mono">E</span><span><span class="who">Mobile app for Earn</span><br><span class="small muted">Upwork client, 2026</span></span></figcaption></figure>
+        <figure class="quote"><blockquote>“He provided high quality work that all translated well to the tech framework I am working with.”</blockquote><figcaption><span class="mono">M</span><span><span class="who">Mobile app redesign</span><br><span class="small muted">Upwork client, 2026</span></span></figcaption></figure>
+        <figure class="quote"><blockquote>“We were particularly impressed by the depth of his research…”</blockquote><figcaption><span class="mono">A</span><span><span class="who">AI companion app</span><br><span class="small muted">Upwork client, 2026</span></span></figcaption></figure>
+        <figure class="quote"><blockquote>“Please choose him for your app, you won’t regret it.”</blockquote><figcaption><span class="mono">i</span><span><span class="who">iPhone app</span><br><span class="small muted">Upwork client, 2026</span></span></figcaption></figure>
+        <figure class="quote"><blockquote>“Loved working with Ivan. He is a great designer and works quickly.”</blockquote><figcaption><span class="mono">S</span><span><span class="who">Sports app</span><br><span class="small muted">Upwork client, 2026</span></span></figcaption></figure>
+        <figure class="quote" aria-hidden="true"><blockquote>“He consistently explained the reasoning behind his decisions rather than simply presenting finished screens.”</blockquote><figcaption><span class="mono">E</span><span><span class="who">Mobile app for Earn</span><br><span class="small muted">Upwork client, 2026</span></span></figcaption></figure>
+        <figure class="quote" aria-hidden="true"><blockquote>“He provided high quality work that all translated well to the tech framework I am working with.”</blockquote><figcaption><span class="mono">M</span><span><span class="who">Mobile app redesign</span><br><span class="small muted">Upwork client, 2026</span></span></figcaption></figure>
+        <figure class="quote" aria-hidden="true"><blockquote>“We were particularly impressed by the depth of his research…”</blockquote><figcaption><span class="mono">A</span><span><span class="who">AI companion app</span><br><span class="small muted">Upwork client, 2026</span></span></figcaption></figure>
+        <figure class="quote" aria-hidden="true"><blockquote>“Please choose him for your app, you won’t regret it.”</blockquote><figcaption><span class="mono">i</span><span><span class="who">iPhone app</span><br><span class="small muted">Upwork client, 2026</span></span></figcaption></figure>
+        <figure class="quote" aria-hidden="true"><blockquote>“Loved working with Ivan. He is a great designer and works quickly.”</blockquote><figcaption><span class="mono">S</span><span><span class="who">Sports app</span><br><span class="small muted">Upwork client, 2026</span></span></figcaption></figure>
       </div>
     </div>
   </section>
 
-  <div class="wrap">
-    <section class="closing" id="contact" aria-labelledby="contact-title">
-      <div class="col">
-        <h2 id="contact-title">Have a mobile app that needs design help a few days a week?</h2>
-        <p>Tell me about your product and where it is now.</p>
-        <div class="actions">
-          <a class="btn btn-primary" href="TODO-booking-link">Book an intro call</a>
-          <a class="btn btn-secondary" href="TODO-linkedin-link">Message me on LinkedIn</a>
-        </div>
-      </div>
-    </section>
+  <section class="col section" id="services" aria-labelledby="services-title">
+    <h2 class="label" id="services-title">Services</h2>
+    <div class="offer">
+      <span class="tag small">The fastest way to start</span>
+      <p class="title">UX audit</p>
+      <p class="big">A priority list of fixes</p>
+      <p class="desc">I review your live app and rank what to fix first, with a severity score for each issue.</p>
+      <a class="btn" href="TODO-booking-link">Book an audit</a>
+    </div>
+    <div class="rows">
+      <a class="row" href="TODO-booking-link"><span><span class="t">Fractional product design</span><br><span class="small muted">A few days a week, on contract, async-first</span></span><svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M2 7h9M7.5 3.5 11 7l-3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+      <a class="row" href="TODO-booking-link"><span><span class="t">Design system and handoff</span><br><span class="small muted">Figma your developers can build from, Loom walkthroughs</span></span><svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M2 7h9M7.5 3.5 11 7l-3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+    </div>
+  </section>
 
-    <footer>
+  <section class="col contact" id="contact">
+    <p>Send me a link to your app and one sentence on what’s not working, or what your team needs help with.</p>
+    <div class="sign">
+      <img src="img/ivan.jpg" alt="" width="40" height="40">
+      <span><span class="n">Ivan</span><br><span class="small muted">Europe (CET), 4+ hours of overlap with US time zones</span></span>
+    </div>
+    <div class="actions">
+      <a class="btn btn-dark" href="TODO-booking-link">Book a call</a>
+      <a class="btn btn-light" href="TODO-linkedin-link">LinkedIn</a>
+    </div>
+    <footer class="small muted">
       <span>© 2026 Ivan Anisimov</span>
-      <nav aria-label="Elsewhere">
-        <a href="TODO-linkedin-link">LinkedIn</a>
-      </nav>
+      <nav aria-label="Elsewhere"><a href="TODO-linkedin-link">LinkedIn</a></nav>
     </footer>
-  </div>
+  </section>
 </main>
 
-<a class="float" href="TODO-booking-link"><img src="img/ivan.jpg" alt="" width="34" height="34">Book a call</a>
+<a class="float" href="TODO-booking-link"><img src="img/ivan.jpg" alt="" width="26" height="26">Book a call</a>
 
 </body>
 </html>
