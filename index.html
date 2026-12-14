@@ -11,7 +11,8 @@
 <meta property="og:url" content="https://ivanux.com/">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="canonical" href="https://ivanux.com/">
-<link rel="icon" href="img/ivan.jpg">
+<link rel="icon" type="image/png" sizes="64x64" href="img/favicon.png">
+<link rel="apple-touch-icon" href="img/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500&display=swap" rel="stylesheet">
@@ -19,6 +20,7 @@
   :root {
     --paper: #ffffff;
     --ink: #171717;
+    --live: #75bf5c;
     --muted: #6b6b6b;
     --card: #f2f2f1;
     --line: #e8e8e6;
@@ -46,6 +48,7 @@
   .top .name { font-weight: 500; line-height: 20.8px; }
   .top nav { display: flex; gap: 20px; }
   .top nav a { font-size: 14px; color: var(--muted); }
+  .top nav a { transition: color .2s ease; }
   .top nav a:hover { color: var(--ink); }
 
   /* Buttons */
@@ -53,31 +56,53 @@
     display: inline-flex; align-items: center; justify-content: center;
     height: 45px; padding: 12px 20px; border-radius: 100px;
     font: 500 15px/1 var(--font); letter-spacing: -0.1px; white-space: nowrap;
-    transition: background-color .15s ease, box-shadow .15s ease;
+    transition: opacity .2s ease, background-color .2s ease;
   }
   .btn-dark { background: var(--ink); color: #fff; }
-  .btn-dark:hover { background: #333; }
+  .btn-dark:hover { opacity: .85; }
   .btn-light { background: #fff; color: var(--ink); box-shadow: inset 0 0 0 1px var(--line); }
-  .btn-light:hover { box-shadow: inset 0 0 0 1px #cfcfcc; }
+  .btn-light:hover { background: var(--card); }
   .actions { display: flex; flex-wrap: wrap; gap: 10px; }
 
   /* Hero */
   .hero { padding-top: 98px; }
   h1 { font: 500 36px/1.04 var(--font); letter-spacing: -1.8px; margin: 0; }
   .byline { display: flex; align-items: center; gap: 10px; margin: 26px 0 32px; color: var(--muted); }
-  .byline img { width: 32px; height: 32px; border-radius: 50%; object-fit: cover; }
+  .avatar { position: relative; flex: none; display: inline-block; width: var(--s); height: var(--s); }
+  .avatar img { display: block; width: 100%; height: 100%; border-radius: 50%; object-fit: cover; }
+  /* "online" dot on the rim, top-left */
+  .avatar::after { content: ""; position: absolute; left: calc(var(--s) * 0.035); top: calc(var(--s) * 0.035);
+    width: calc(var(--s) * 0.17); height: calc(var(--s) * 0.17); border-radius: 50%; background: var(--live);
+    box-shadow: 0 0 0 max(1.5px, calc(var(--s) * 0.04)) var(--ring, var(--paper)); }
 
   /* Section labels */
   .label { display: flex; align-items: center; gap: 8px; font: 500 15px/19.5px var(--font); letter-spacing: 0; margin: 0; }
-  .label::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: var(--ink); }
+  .label::before { content: ""; flex: none; width: 6px; height: 6px; border-radius: 50%; background: var(--ink);
+    animation: pulse 2.4s ease-out infinite; }
+  @keyframes pulse {
+    0%   { box-shadow: 0 0 0 0 rgba(117, 191, 92, .55); }
+    70%  { box-shadow: 0 0 0 7px rgba(117, 191, 92, 0); }
+    100% { box-shadow: 0 0 0 0 rgba(117, 191, 92, 0); }
+  }
   .section { padding-top: 95px; }
 
-  /* Projects */
-  .projects { padding: 0 32px; margin-top: 40px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 40px 16px; }
-  .project img { width: 100%; aspect-ratio: 1 / 1; object-fit: cover; border-radius: 12px; background: var(--card); }
-  .project .meta { display: flex; justify-content: space-between; gap: 16px; margin-top: 11px; }
-  .project h3 { font: 500 14px/19.6px var(--font); letter-spacing: 0; margin: 0; }
-  .project p { font-size: 14px; line-height: 19.6px; letter-spacing: 0; }
+  /* Projects: auto-gallery, moves opposite to the testimonials */
+  .case { position: relative; flex: none; width: min(544px, 82vw); margin: 0; }
+  .case img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 12px; background: var(--card); }
+  .case-info { position: absolute; left: 0; right: 0; bottom: 0; padding: 72px 20px 18px; border-radius: 0 0 12px 12px; color: #fff;
+    background: linear-gradient(to top, rgba(0, 0, 0, .68), rgba(0, 0, 0, .32) 55%, rgba(0, 0, 0, 0));
+    opacity: 0; transform: translateY(6px); transition: opacity .25s ease, transform .25s ease; }
+  .case:hover .case-info { opacity: 1; transform: none; }
+  .case .meta { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; }
+  .case h3 { font: 500 18px/1.3 var(--font); letter-spacing: -0.2px; margin: 0; }
+  .case .meta span { font-size: 13px; opacity: .72; }
+  .case p { margin: 4px 0 0; font-size: 14px; line-height: 19.6px; letter-spacing: 0; color: rgba(255, 255, 255, .88); max-width: 46ch; }
+  /* touch screens have no hover: keep the text under the image */
+  @media (hover: none) {
+    .case-info { position: static; padding: 11px 0 0; border-radius: 0; color: var(--ink); background: none; opacity: 1; transform: none; }
+    .case p { color: var(--ink); }
+    .case .meta span { color: var(--muted); opacity: 1; }
+  }
 
   /* About */
   .about h2 { font: 500 26px/1.08 var(--font); letter-spacing: -1.2px; margin: 35px 0 16px; }
@@ -85,13 +110,17 @@
   .stats strong { display: block; font: 400 28px/1.1 var(--font); letter-spacing: -0.8px; margin-bottom: 2px; }
 
   /* Testimonials */
-  .quotes { margin-top: 43px; overflow: hidden;
+  .quotes { margin-top: 43px; }
+  .cases { margin-top: 40px; }
+  .quotes, .cases { overflow: hidden;
     -webkit-mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent);
             mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent); }
-  .track { display: flex; gap: 12px; width: max-content; padding: 0 12px; animation: drift 60s linear infinite; }
-  .quotes:hover .track { animation-play-state: paused; }
+  .track { display: flex; width: max-content; animation: drift 60s linear infinite; }
+  .track-rev { animation-duration: 120s; animation-direction: reverse; }
+  .quotes .track > *, .cases .track > * { margin: 0 12px 0 0; }
+  .quotes:hover .track, .cases:hover .track { animation-play-state: paused; }
   @keyframes drift { to { transform: translateX(-50%); } }
-  @media (prefers-reduced-motion: reduce) { .track { animation: none; } .quotes { overflow-x: auto; } }
+  @media (prefers-reduced-motion: reduce) { .track, .label::before { animation: none; } .quotes, .cases { overflow-x: auto; } .track > [aria-hidden="true"] { display: none; } }
   .quote { margin: 0; width: 320px; min-height: 280px; padding: 24px; border-radius: 18px; background: var(--card);
     display: flex; flex-direction: column; justify-content: space-between; gap: 24px; }
   .quote blockquote { margin: 0; font: 400 20px/28px var(--font); letter-spacing: -0.3px; }
@@ -106,21 +135,22 @@
   .offer .big { font: 500 32px/1.12 var(--font); letter-spacing: -0.9px; margin-top: 2px; }
   .offer .desc { margin: 16px 0; }
   .offer .btn { width: 100%; background: #fff; color: var(--ink); }
-  .offer .btn:hover { background: #ececec; }
+  .offer .btn:hover { opacity: .85; }
   .rows { margin-top: 24px; display: grid; gap: 10px; }
   .row { display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 4px 0; }
   .row .t { font-weight: 500; font-size: 15px; line-height: 20px; }
   .row svg { flex: none; }
-  .row:hover .t { text-decoration: underline; text-underline-offset: 3px; }
+  .row { transition: opacity .2s ease; }
+  .row:hover { opacity: .8; }
 
   /* Contact */
   .contact { padding-top: 106px; }
   .sign { display: flex; align-items: center; gap: 12px; margin: 26px 0 24px; }
-  .sign img { width: 40px; height: 40px; border-radius: 50%; object-fit: cover; }
   .sign .n { font: 400 28px/1 var(--font); letter-spacing: -0.8px; }
 
   footer { display: flex; justify-content: space-between; gap: 16px; margin-top: 98px; padding: 22px 0 40px; border-top: 1px solid var(--line); }
   footer nav { display: flex; gap: 20px; }
+  footer a { transition: color .2s ease; }
   footer a:hover { color: var(--ink); }
 
   /* Floating button */
@@ -130,12 +160,11 @@
     padding: 10px 18px 10px 10px; border-radius: 100px;
     background: var(--ink); color: #fff; font: 500 15px/1 var(--font);
     box-shadow: 0 8px 24px rgba(0,0,0,.18);
+    transition: transform .2s ease;
   }
-  .float img { width: 26px; height: 26px; border-radius: 50%; object-fit: cover; }
+  .float:hover { transform: scale(.97); }
 
-  @media (max-width: 1000px) { .projects { grid-template-columns: 1fr 1fr; padding: 0 20px; } }
   @media (max-width: 640px) {
-    .projects { grid-template-columns: 1fr; }
     .hero { padding-top: 72px; }
     .float { left: 12px; bottom: 12px; }
   }
@@ -154,7 +183,7 @@
 <main id="top">
   <section class="col hero">
     <h1>Fractional lead product<br>designer for mobile&nbsp;apps.</h1>
-    <p class="byline"><img src="img/ivan.jpg" alt="" width="32" height="32">Based in Europe. Available in US&nbsp;hours.</p>
+    <p class="byline"><span class="avatar" style="--s:32px"><img src="img/ivan.png" alt="" width="32" height="32"></span>Based in Europe. Available in US&nbsp;hours.</p>
     <div class="actions">
       <a class="btn btn-dark" href="https://calendly.com/ivan-grona/sync-call" target="_blank" rel="noopener">Book a call</a>
       <a class="btn btn-light" href="#work">See projects</a>
@@ -163,25 +192,57 @@
 
   <section class="section" id="work" aria-labelledby="work-title">
     <div class="col"><h2 class="label" id="work-title">Recent projects</h2></div>
-    <div class="projects">
-      <article class="project">
-        <img src="img/firestock-sq.jpg" alt="FireStock app welcome screen on an iPhone" width="544" height="544">
-        <div class="meta"><h3>FireStock</h3><span class="small muted">2026</span></div>
-        <p class="muted">Mobile app</p>
-        <p>Firehouse operations app for a US founder. I led product design and delivery, from kick-off to a release build.</p>
-      </article>
-      <article class="project">
-        <img src="img/shiftolic.jpg" alt="Shiftolic marketplace screen on an iPhone" width="544" height="544" style="object-position: 52% 50%">
-        <div class="meta"><h3>Shiftolic</h3><span class="small muted">2026</span></div>
-        <p class="muted">Product</p>
-        <p>Healthcare staffing across a mobile app, a web app and an admin dashboard. From a UX audit to a UI kit.</p>
-      </article>
-      <article class="project">
-        <img src="img/6-lessons.jpg" alt="6 Lessons meditation app home screen on an iPhone" width="544" height="544" style="object-position: 42% 50%">
-        <div class="meta"><h3>6 Lessons</h3><span class="small muted">2026</span></div>
-        <p class="muted">Mobile app</p>
-        <p>A meditation app, from discovery and a requirement model to 226 high-fidelity screens and a design system.</p>
-      </article>
+    <div class="cases">
+      <div class="track track-rev">
+        <article class="case">
+          <img src="img/firestock.jpg" alt="FireStock app welcome screen on an iPhone" width="544" height="408">
+          <div class="case-info"><div class="meta"><h3>FireStock</h3><span>2026</span></div><p>Firehouse operations app for a US founder. I led product design and delivery, from kick-off to a release build.</p></div>
+        </article>
+        <article class="case">
+          <img src="img/shiftolic.jpg" alt="Shiftolic marketplace screen on an iPhone" width="544" height="408">
+          <div class="case-info"><div class="meta"><h3>Shiftolic</h3><span>2026</span></div><p>Healthcare staffing across a mobile app, a web app and an admin dashboard. From a UX audit to a UI kit.</p></div>
+        </article>
+        <article class="case">
+          <img src="img/6-lessons.jpg" alt="6 Lessons meditation app home screen on an iPhone" width="544" height="408">
+          <div class="case-info"><div class="meta"><h3>6 Lessons</h3><span>2026</span></div><p>A meditation app, from discovery and a requirement model to 226 high-fidelity screens and a design system.</p></div>
+        </article>
+        <article class="case" aria-hidden="true">
+          <img src="img/firestock.jpg" alt="" width="544" height="408">
+          <div class="case-info"><div class="meta"><h3>FireStock</h3><span>2026</span></div><p>Firehouse operations app for a US founder. I led product design and delivery, from kick-off to a release build.</p></div>
+        </article>
+        <article class="case" aria-hidden="true">
+          <img src="img/shiftolic.jpg" alt="" width="544" height="408">
+          <div class="case-info"><div class="meta"><h3>Shiftolic</h3><span>2026</span></div><p>Healthcare staffing across a mobile app, a web app and an admin dashboard. From a UX audit to a UI kit.</p></div>
+        </article>
+        <article class="case" aria-hidden="true">
+          <img src="img/6-lessons.jpg" alt="" width="544" height="408">
+          <div class="case-info"><div class="meta"><h3>6 Lessons</h3><span>2026</span></div><p>A meditation app, from discovery and a requirement model to 226 high-fidelity screens and a design system.</p></div>
+        </article>
+        <article class="case" aria-hidden="true">
+          <img src="img/firestock.jpg" alt="" width="544" height="408">
+          <div class="case-info"><div class="meta"><h3>FireStock</h3><span>2026</span></div><p>Firehouse operations app for a US founder. I led product design and delivery, from kick-off to a release build.</p></div>
+        </article>
+        <article class="case" aria-hidden="true">
+          <img src="img/shiftolic.jpg" alt="" width="544" height="408">
+          <div class="case-info"><div class="meta"><h3>Shiftolic</h3><span>2026</span></div><p>Healthcare staffing across a mobile app, a web app and an admin dashboard. From a UX audit to a UI kit.</p></div>
+        </article>
+        <article class="case" aria-hidden="true">
+          <img src="img/6-lessons.jpg" alt="" width="544" height="408">
+          <div class="case-info"><div class="meta"><h3>6 Lessons</h3><span>2026</span></div><p>A meditation app, from discovery and a requirement model to 226 high-fidelity screens and a design system.</p></div>
+        </article>
+        <article class="case" aria-hidden="true">
+          <img src="img/firestock.jpg" alt="" width="544" height="408">
+          <div class="case-info"><div class="meta"><h3>FireStock</h3><span>2026</span></div><p>Firehouse operations app for a US founder. I led product design and delivery, from kick-off to a release build.</p></div>
+        </article>
+        <article class="case" aria-hidden="true">
+          <img src="img/shiftolic.jpg" alt="" width="544" height="408">
+          <div class="case-info"><div class="meta"><h3>Shiftolic</h3><span>2026</span></div><p>Healthcare staffing across a mobile app, a web app and an admin dashboard. From a UX audit to a UI kit.</p></div>
+        </article>
+        <article class="case" aria-hidden="true">
+          <img src="img/6-lessons.jpg" alt="" width="544" height="408">
+          <div class="case-info"><div class="meta"><h3>6 Lessons</h3><span>2026</span></div><p>A meditation app, from discovery and a requirement model to 226 high-fidelity screens and a design system.</p></div>
+        </article>
+      </div>
     </div>
   </section>
 
@@ -232,7 +293,7 @@
   <section class="col contact" id="contact">
     <p>Send me a link to your app and one sentence on what’s not working, or what your team needs help with.</p>
     <div class="sign">
-      <img src="img/ivan.jpg" alt="" width="40" height="40">
+      <span class="avatar" style="--s:40px"><img src="img/ivan.png" alt="" width="40" height="40"></span>
       <span><span class="n">Ivan</span><br><span class="small muted">Europe (CET), 4+ hours of overlap with US time zones</span></span>
     </div>
     <div class="actions">
@@ -246,7 +307,7 @@
   </section>
 </main>
 
-<a class="float" href="https://calendly.com/ivan-grona/sync-call" target="_blank" rel="noopener"><img src="img/ivan.jpg" alt="" width="26" height="26">Book a call</a>
+<a class="float" href="https://calendly.com/ivan-grona/sync-call" target="_blank" rel="noopener"><span class="avatar" style="--s:26px;--ring:var(--ink)"><img src="img/ivan.png" alt="" width="26" height="26"></span>Book a call</a>
 
 </body>
 </html>
