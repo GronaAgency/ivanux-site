@@ -118,6 +118,12 @@
   .quotes .track > *, .cases .track > * { margin: 0 12px 0 0; }
   .quotes:hover .track, .cases:hover .track { animation-play-state: paused; }
   @keyframes drift { to { transform: translateX(-50%); } }
+  /* with JS: auto-scroll plus manual swipe / drag (script at the end of the page) */
+  .marquee-js { touch-action: pan-y; }
+  .marquee-js .track { animation: none; will-change: transform; }
+  .marquee-js img { -webkit-user-drag: none; user-select: none; }
+  .marquee-js.dragging { user-select: none; }
+  @media (hover: hover) { .marquee-js { cursor: grab; } .marquee-js.dragging { cursor: grabbing; } }
   @media (prefers-reduced-motion: reduce) { .track, .label::before { animation: none; } .quotes, .cases { overflow-x: auto; } .track > [aria-hidden="true"] { display: none; } }
   .quote { margin: 0; width: 320px; min-height: 280px; padding: 24px; border-radius: 18px; background: var(--card);
     display: flex; flex-direction: column; justify-content: space-between; gap: 24px; }
@@ -321,5 +327,93 @@
 <a class="mail" aria-label="Email Ivan"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="m4 7 8 6 8-6"/></svg></a>
 </div>
 
+<script>
+/* Carousels: drift on their own, and the visitor can swipe, scroll sideways or drag them. */
+(() => {
+  if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;  // CSS fallback: plain scrollable row
+  const SPEED = 27.8;    // px per second, same pace as the old CSS animation
+  const IDLE = 1500;     // ms before the drift resumes after the visitor lets go
+  document.querySelectorAll(".quotes, .cases").forEach((box) => {
+    const track = box.querySelector(".track");
+    const dir = track.classList.contains("track-rev") ? 1 : -1;  // cases go right, quotes go left
+    const originals = [...track.children].filter((el) => !el.hasAttribute("aria-hidden"));
+    let period = 1, x = 0, v = 0, hover = false, drag = null, idleUntil = 0, last = performance.now(), width = 0;
+    const wrap = (n) => { n %= period; return n > 0 ? n - period : n; };  // keep x in (-period, 0]
+
+    function build() {
+      if (box.clientWidth === width) return;
+      width = box.clientWidth;
+      [...track.children].forEach((el) => { if (el.hasAttribute("aria-hidden")) el.remove(); });
+      period = originals.reduce((s, el) => s + el.offsetWidth + parseFloat(getComputedStyle(el).marginRight), 0);
+      const sets = Math.ceil((width + period) / period) + 1;
+      for (let i = 1; i < sets; i++) originals.forEach((el) => {
+        const c = el.cloneNode(true);
+        c.setAttribute("aria-hidden", "true");
+        c.querySelectorAll("img").forEach((img) => { img.alt = ""; });
+        track.appendChild(c);
+      });
+      x = wrap(x);
+    }
+
+    function frame(now) {
+      const dt = Math.min(now - last, 50) / 1000;
+      last = now;
+      if (!drag) {
+        if (Math.abs(v) > 8) { x += v * dt; v *= Math.pow(0.04, dt); }  // glide after a flick
+        else { v = 0; if (!hover && now > idleUntil) x += dir * SPEED * dt; }
+      }
+      x = wrap(x);
+      track.style.transform = `translate3d(${x}px,0,0)`;
+      requestAnimationFrame(frame);
+    }
+
+    box.addEventListener("wheel", (e) => {  // trackpad swipe or shift + wheel
+      if (Math.abs(e.deltaX) <= Math.abs(e.deltaY)) return;  // vertical: let the page scroll
+      e.preventDefault();
+      x = wrap(x - e.deltaX * (e.deltaMode === 1 ? 16 : 1));
+      v = 0;
+      idleUntil = performance.now() + IDLE;
+    }, { passive: false });
+
+    box.addEventListener("pointerdown", (e) => {
+      if (e.pointerType === "mouse" && e.button !== 0) return;
+      drag = { id: e.pointerId, x: e.clientX, t: e.timeStamp, moved: false };
+      v = 0;
+    });
+    box.addEventListener("pointermove", (e) => {
+      if (!drag || e.pointerId !== drag.id) return;
+      const dx = e.clientX - drag.x;
+      if (!drag.moved) {
+        if (Math.abs(dx) < 4) return;
+        drag.moved = true;
+        box.classList.add("dragging");
+        try { box.setPointerCapture(e.pointerId); } catch (_) {}
+      }
+      const dt = Math.max(e.timeStamp - drag.t, 1);
+      x = wrap(x + dx);
+      v = Math.max(-3000, Math.min(3000, 0.8 * (dx / dt) * 1000 + 0.2 * v));  // cap the flick speed
+      drag.x = e.clientX;
+      drag.t = e.timeStamp;
+    });
+    const end = (e) => {
+      if (!drag || e.pointerId !== drag.id) return;
+      if (!drag.moved || e.timeStamp - drag.t > 80) v = 0;  // no glide after a click or a still hold
+      drag = null;
+      box.classList.remove("dragging");
+      idleUntil = performance.now() + IDLE;
+    };
+    box.addEventListener("pointerup", end);
+    box.addEventListener("pointercancel", end);
+    box.addEventListener("pointerenter", (e) => { if (e.pointerType === "mouse") hover = true; });
+    box.addEventListener("pointerleave", (e) => { if (e.pointerType === "mouse") hover = false; });
+
+    box.classList.add("marquee-js");
+    build();
+    let t;
+    addEventListener("resize", () => { clearTimeout(t); t = setTimeout(build, 150); });
+    requestAnimationFrame(frame);
+  });
+})();
+</script>
 </body>
 </html>
