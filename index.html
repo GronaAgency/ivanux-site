@@ -70,8 +70,8 @@
   .byline { display: flex; align-items: center; gap: 10px; margin: 26px 0 32px; color: var(--muted); }
   .avatar { position: relative; flex: none; display: inline-block; width: var(--s); height: var(--s); }
   .avatar img { display: block; width: 100%; height: 100%; border-radius: 50%; object-fit: cover; }
-  /* "online" dot on the rim, top-left */
-  .avatar::after { content: ""; position: absolute; left: calc(var(--s) * 0.035); top: calc(var(--s) * 0.035);
+  /* "online" dot on the rim, top-left; the script below turns it on in working hours only */
+  .online .avatar::after { content: ""; position: absolute; left: calc(var(--s) * 0.035); top: calc(var(--s) * 0.035);
     width: calc(var(--s) * 0.17); height: calc(var(--s) * 0.17); border-radius: 50%; background: var(--live);
     box-shadow: 0 0 0 max(1.5px, calc(var(--s) * 0.04)) var(--ring, var(--paper)); }
 
@@ -432,6 +432,20 @@
 </div>
 
 <script>
+/* Green "online" dot: shown Mon–Fri 08:00–20:00 Central European Time (CET/CEST), hidden otherwise. */
+(() => {
+  const check = () => {
+    const parts = new Intl.DateTimeFormat("en-GB", { timeZone: "Europe/Berlin", weekday: "short", hour: "2-digit", hourCycle: "h23" })
+      .formatToParts(new Date());
+    const get = (t) => parts.find((x) => x.type === t).value;
+    const hour = Number(get("hour"));
+    const online = !["Sat", "Sun"].includes(get("weekday")) && hour >= 8 && hour < 20;
+    document.documentElement.classList.toggle("online", online);
+  };
+  check();
+  setInterval(check, 60000);
+})();
+
 /* Carousels: drift on their own, and the visitor can swipe, scroll sideways or drag them. */
 (() => {
   if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;  // CSS fallback: plain scrollable row
