@@ -135,19 +135,18 @@
   .quote .who { font-weight: 500; line-height: 20.8px; }
 
   /* Services */
-  .offer { margin-top: 44px; background: var(--ink); color: #fff; border-radius: 18px; padding: 22px; }
-  .tag { display: inline-block; padding: 5px 10px; border-radius: 100px; background: rgba(255,255,255,.12); }
-  .offer .title { font-weight: 500; line-height: 20.8px; margin-top: 18px; }
-  .offer .big { font: 500 32px/1.12 var(--font); letter-spacing: -0.9px; margin-top: 2px; }
-  .offer .desc { margin: 16px 0; }
-  .offer .btn { width: 100%; background: #fff; color: var(--ink); }
-  .offer .btn:hover { opacity: .85; }
-  .rows { margin-top: 24px; display: grid; gap: 10px; }
-  .row { display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 4px 0; }
-  .row .t { font-weight: 500; font-size: 15px; line-height: 20px; }
-  .row svg { flex: none; }
-  .row { transition: opacity .2s ease; }
-  .row:hover { opacity: .8; }
+  .plans { margin-top: 44px; display: grid; gap: 12px; }
+  .plan { background: var(--card); border-radius: 18px; padding: 22px; }
+  .plan .title { font-weight: 500; line-height: 20.8px; }
+  .plan .big { font: 500 32px/1.12 var(--font); letter-spacing: -0.9px; margin-top: 2px; }
+  .plan .per { margin-left: 8px; font: 400 15px/1 var(--font); letter-spacing: 0; color: var(--muted); }
+  .plan .desc { margin-top: 16px; }
+  .plan .note { margin-top: 10px; color: var(--muted); }
+  .plan .btn { width: 100%; margin-top: 20px; }
+  .plan-dark { background: var(--ink); color: #fff; }
+  .plan-dark .per, .plan-dark .note { color: rgba(255,255,255,.66); }
+  .plan-dark .btn { background: #fff; color: var(--ink); }
+  .plan-dark .btn:hover { opacity: .85; }
 
   /* Contact */
   .contact { padding-top: 106px; }
@@ -412,16 +411,27 @@
 
   <section class="col section" id="services" aria-labelledby="services-title">
     <h2 class="label" id="services-title">Services</h2>
-    <div class="offer">
-      <span class="tag small">The fastest way to start</span>
-      <p class="title">UX audit</p>
-      <p class="big">A priority list of fixes</p>
-      <p class="desc">I review your live app and rank what to fix first, with a severity score for each issue.</p>
-      <a class="btn" href="https://calendly.com/ivan-grona/sync-call" target="_blank" rel="noopener">Book an audit</a>
-    </div>
-    <div class="rows">
-      <a class="row" href="https://calendly.com/ivan-grona/sync-call" target="_blank" rel="noopener"><span><span class="t">Fractional product design</span><br><span class="small muted">A few days a week, on contract, async-first</span></span><svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M2 7h9M7.5 3.5 11 7l-3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
-      <a class="row" href="https://calendly.com/ivan-grona/sync-call" target="_blank" rel="noopener"><span><span class="t">Design system and handoff</span><br><span class="small muted">Figma your developers can build from, Loom walkthroughs</span></span><svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M2 7h9M7.5 3.5 11 7l-3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+    <div class="plans">
+      <div class="plan">
+        <p class="title">Free Mini Audit</p>
+        <p class="big">$0<span class="per">short video</span></p>
+        <p class="desc">I go through your App Store page and onboarding on my phone and record a short video with 3&nbsp;things I’d fix first.</p>
+        <a class="btn btn-light" href="#contact">Send me your app</a>
+      </div>
+      <div class="plan plan-dark">
+        <p class="title">UX Audit</p>
+        <p class="big">$497<span class="per">one time</span></p>
+        <p class="desc">Your store page, onboarding and paywall, plus one area you pick. The top 10 issues ranked by impact on trials and payments, a mockup of the weakest screen, a 20‑minute video and a 90-day plan. Ready in 5 business days.</p>
+        <p class="note small">Not worth $497 to you? Full refund within 14&nbsp;days.</p>
+        <a class="btn" href="https://calendly.com/ivan-grona/sync-call" target="_blank" rel="noopener">Book an audit</a>
+      </div>
+      <div class="plan">
+        <p class="title">Design Retainer</p>
+        <p class="big">$1,200<span class="per">a month</span></p>
+        <p class="desc">Three improvements a month to your onboarding, paywall or retention. Designed, handed off to your team, then checked in your test build. Up to 20 hours of my time.</p>
+        <p class="note small">Month to month. Three every month, or next month is free. Your audit fee counts toward the first month if you start within 30&nbsp;days.</p>
+        <a class="btn btn-dark" href="https://calendly.com/ivan-grona/sync-call" target="_blank" rel="noopener">Book a call</a>
+      </div>
     </div>
   </section>
 
