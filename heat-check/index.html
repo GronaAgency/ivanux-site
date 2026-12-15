@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Heat Check: a sports game, not a sportsbook · Ivan Anisimov</title>
+<meta name="description" content="Case study: UX/UI for Heat Check, a free weekly sports prediction game for iOS. 11 flows, 130 wireframes and 94 screens in dark and light, built on betting data without looking like betting.">
+<meta property="og:title" content="Heat Check: a sports game, not a sportsbook">
+<meta property="og:description" content="UX/UI for a free weekly sports prediction game for iOS. Case study by Ivan Anisimov.">
+<meta property="og:image" content="https://ivanux.com/img/heat-check/cover.jpg">
+<meta property="og:url" content="https://ivanux.com/heat-check/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://ivanux.com/heat-check/">
+<link rel="icon" type="image/png" sizes="64x64" href="/img/favicon.png">
+<link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --paper: #ffffff;
+    --ink: #171717;
+    --live: #75bf5c;
+    --muted: #6b6b6b;
+    --card: #f2f2f1;
+    --line: #e8e8e6;
+    --col: 400px;
+    --wide: 1200px;
+    --font: "Inter Tight", -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0; background: var(--paper); color: var(--ink);
+    font: 400 16px/24px var(--font); letter-spacing: -0.1px;
+    -webkit-font-smoothing: antialiased;
+  }
+  img { display: block; max-width: 100%; height: auto; }
+  figure { margin: 0; }
+  a { color: inherit; text-decoration: none; }
+  p { margin: 0; }
+  a:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; border-radius: 8px; }
+
+  .col { width: 100%; max-width: calc(var(--col) + 40px); margin: 0 auto; padding: 0 20px; }
+  .muted { color: var(--muted); }
+  .small { font-size: 14px; line-height: 19.6px; letter-spacing: 0; }
+
+  /* Header */
+  .top { display: flex; justify-content: space-between; align-items: center; padding-top: 19px; }
+  .top .name { font-weight: 500; line-height: 20.8px; }
+  .top nav { display: flex; gap: 20px; }
+  .top nav a { font-size: 14px; color: var(--muted); transition: color .2s ease; }
+  .top nav a:hover { color: var(--ink); }
+
+  /* Buttons */
+  .btn {
+    display: inline-flex; align-items: center; justify-content: center;
+    height: 45px; padding: 12px 20px; border-radius: 100px;
+    font: 500 15px/1 var(--font); letter-spacing: -0.1px; white-space: nowrap;
+    transition: opacity .2s ease, background-color .2s ease;
+  }
+  .btn-dark { background: var(--ink); color: #fff; }
+  .btn-dark:hover { opacity: .85; }
+  .btn-light { background: #fff; color: var(--ink); box-shadow: inset 0 0 0 1px var(--line); }
+  .btn-light:hover { background: var(--card); }
+  .actions { display: flex; flex-wrap: wrap; gap: 10px; }
+
+  .avatar { position: relative; flex: none; display: inline-block; width: var(--s); height: var(--s); }
+  .avatar img { display: block; width: 100%; height: 100%; border-radius: 50%; object-fit: cover; }
+  .online .avatar::after { content: ""; position: absolute; left: calc(var(--s) * 0.035); top: calc(var(--s) * 0.035);
+    width: calc(var(--s) * 0.17); height: calc(var(--s) * 0.17); border-radius: 50%; background: var(--live);
+    box-shadow: 0 0 0 max(1.5px, calc(var(--s) * 0.04)) var(--ring, var(--paper)); }
+
+  .label { display: flex; align-items: center; gap: 8px; font: 500 15px/19.5px var(--font); letter-spacing: 0; margin: 0; }
+  .label::before { content: ""; flex: none; width: 6px; height: 6px; border-radius: 50%; background: var(--ink);
+    animation: pulse 2.4s ease-out infinite; }
+  @keyframes pulse {
+    0%   { box-shadow: 0 0 0 0 rgba(117, 191, 92, .55); }
+    70%  { box-shadow: 0 0 0 7px rgba(117, 191, 92, 0); }
+    100% { box-shadow: 0 0 0 0 rgba(117, 191, 92, 0); }
+  }
+
+  /* Case head */
+  .back { display: inline-flex; align-items: center; gap: 6px; margin-top: 72px; transition: color .2s ease; }
+  .back:hover { color: var(--ink); }
+  .head { padding-top: 26px; }
+  h1 { font: 500 36px/1.04 var(--font); letter-spacing: -1.8px; margin: 22px 0 0; }
+  .facts { display: grid; grid-template-columns: 112px 1fr; margin: 32px 0 0; border-top: 1px solid var(--line); }
+  .facts dt, .facts dd { padding: 12px 0; border-bottom: 1px solid var(--line); }
+  .facts dt { padding-right: 16px; color: var(--muted); }
+  .facts dd { margin: 0; }
+
+  /* Media */
+  .wide { width: min(var(--wide), calc(100% - 40px)); margin: 56px auto 0; }
+  .wide img { width: 100%; border-radius: 12px; background: var(--card); }
+
+  /* The brief / What I did */
+  .story { padding-top: 72px; }
+  .story section + section { margin-top: 40px; }
+  .story .label { margin-bottom: 14px; }
+  .story p + p { margin-top: 12px; }
+
+  /* Case modules, stacked edge to edge like on Behance */
+  .stack { width: min(var(--wide), calc(100% - 40px)); margin: 88px auto 0; border-radius: 12px; overflow: hidden; background: #121318; }
+  .stack img { width: 100%; }
+  .stack-note { width: min(var(--wide), calc(100% - 40px)); margin: 14px auto 0; }
+
+  /* Contact */
+  .contact { padding-top: 106px; }
+  .sign { display: flex; align-items: center; gap: 12px; margin: 26px 0 24px; }
+  .sign .n { font: 400 28px/1 var(--font); letter-spacing: -0.8px; }
+  footer { display: flex; justify-content: space-between; gap: 16px; margin-top: 98px; padding: 22px 0 40px; border-top: 1px solid var(--line); }
+  footer nav { display: flex; gap: 20px; }
+  footer a { transition: color .2s ease; }
+  footer a:hover { color: var(--ink); }
+
+  /* Floating buttons: book a call + email */
+  .dock { position: fixed; left: 24px; bottom: 24px; z-index: 10; display: flex; align-items: center; gap: 8px; }
+  .float {
+    display: inline-flex; align-items: center; gap: 10px; height: 46px;
+    padding: 10px 18px 10px 10px; border-radius: 100px;
+    background: var(--ink); color: #fff; font: 500 15px/1 var(--font);
+    box-shadow: 0 8px 24px rgba(0,0,0,.18);
+    transition: transform .2s ease;
+  }
+  .float:hover { transform: scale(.97); }
+  .mail { position: relative; width: 46px; height: 46px; border-radius: 50%; display: grid; place-items: center;
+    background: #fff; color: var(--ink); box-shadow: 0 8px 24px rgba(0,0,0,.18), inset 0 0 0 1px rgba(0,0,0,.06);
+    transition: transform .2s ease; }
+  .mail:hover { transform: scale(.97); }
+  .mail svg { width: 20px; height: 20px; }
+  .mail::after { content: "Email me"; position: absolute; left: 50%; bottom: calc(100% + 8px); padding: 7px 10px; border-radius: 8px;
+    background: var(--ink); color: #fff; font: 500 13px/1 var(--font); white-space: nowrap; pointer-events: none;
+    opacity: 0; transform: translate(-50%, 4px); transition: opacity .2s ease, transform .2s ease; }
+  .mail:hover::after, .mail:focus-visible::after { opacity: 1; transform: translate(-50%, 0); }
+  @media (hover: none) { .mail::after { display: none; } }
+
+  @media (prefers-reduced-motion: reduce) { .label::before { animation: none; } }
+  @media (max-width: 640px) {
+    .back { margin-top: 48px; }
+    .wide { margin-top: 40px; }
+    .stack { margin-top: 72px; }
+    .dock { left: 12px; bottom: 12px; }
+  }
+</style>
+</head>
+<body>
+
+<header class="col top">
+  <a class="name" href="/">Ivan Anisimov</a>
+  <nav aria-label="Main">
+    <a href="/#work">Work</a>
+    <a href="/#services">Services</a>
+    <a>CV</a>
+  </nav>
+</header>
+
+<main>
+  <section class="col">
+    <a class="back small muted" href="/#work"><svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M12 7H3M6.5 3.5 3 7l3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>All projects</a>
+    <div class="head">
+      <p class="label">Heat Check</p>
+      <h1>A sports game, not a&nbsp;sportsbook.</h1>
+      <dl class="facts small">
+        <dt>Client</dt><dd>A US start-up building a free-to-play sports prediction app</dd>
+        <dt>My role</dt><dd>Product design lead: game rules into flows, concepts, hi-fi UI, design QA</dd>
+        <dt>Platform</dt><dd>iOS</dd>
+        <dt>Timeline</dt><dd>4 weeks</dd>
+        <dt>Scope</dt><dd>11 flows, 130 wireframes, 94 screens in dark and light, 31 design tokens</dd>
+      </dl>
+    </div>
+  </section>
+
+  <figure class="wide"><img src="/img/heat-check/cover.jpg" alt="Heat Check home screen on an iPhone" width="1400" height="1050"></figure>
+
+  <div class="col story">
+    <section>
+      <h2 class="label">The brief</h2>
+      <p>A US start-up was building a free weekly sports prediction game: ten lives, one streak, a $250 prize every Sunday night. Picks are priced with sportsbook data, yet nothing in the app could look like betting.</p>
+    </section>
+    <section>
+      <h2 class="label">What I did</h2>
+      <p>I turned the rules document into 11 flows and 130 wireframes, then two visual concepts and a simpler third. Points replaced odds, a life became the stake, and every rule got its place on screen.</p>
+      <p>The client picked the direction over two feedback rounds. I handed off 94 screens in dark and light on 31 design tokens, after a design QA against rules that changed mid-project.</p>
+    </section>
+  </div>
+
+  <div class="stack">
+    <img src="/img/heat-check/02-rules.jpg" alt="Six rules that shaped every screen: each game rule and what the player sees" width="1400" height="1805" loading="lazy">
+    <img src="/img/heat-check/03-not-a-sportsbook.jpg" alt="Sportsbook data, game language: betting habits and their game replacements" width="1400" height="1184" loading="lazy">
+    <img src="/img/heat-check/04-visual-direction.jpg" alt="Two concepts, then simpler: three Home concepts, five color pairs and the final palette" width="1400" height="2176" loading="lazy">
+    <img src="/img/heat-check/05-flow.jpg" alt="130 wireframes before any color: the pick loop and the screens around it" width="1400" height="1550" loading="lazy">
+    <img src="/img/heat-check/06-key-decisions.jpg" alt="Three decisions that carry the game: points instead of odds, a life as the stake, groups without a second contest" width="1400" height="2894" loading="lazy">
+    <img src="/img/heat-check/07-showcase.jpg" alt="Leaderboard, Home, a submitted pick and Home in the light theme" width="1400" height="1000" loading="lazy">
+    <img src="/img/heat-check/08-hi-fi.jpg" alt="94 screens in dark and light: the pick loop, results and social, the light theme" width="1400" height="2008" loading="lazy">
+    <img src="/img/heat-check/09-design-system.jpg" alt="One set of tokens, two themes: semantic tokens and Home in dark and light mode" width="1400" height="1308" loading="lazy">
+    <img src="/img/heat-check/10-outcome.jpg" alt="What the client's feedback changed" width="1400" height="1084" loading="lazy">
+  </div>
+  <p class="stack-note small muted">Case study based on client work for Heat Check. Screens show demo data.</p>
+
+  <section class="col contact" id="contact">
+    <p>Send me a link to your app and one sentence on what’s not working, or what your team needs help with.</p>
+    <div class="sign">
+      <span class="avatar" style="--s:40px"><img src="/img/ivan.png" alt="" width="40" height="40"></span>
+      <span><span class="n">Ivan</span><br><span class="small muted">Europe (CET), 4+ hours of overlap with US time zones</span></span>
+    </div>
+    <div class="actions">
+      <a class="btn btn-dark" href="https://calendly.com/ivan-grona/sync-call" target="_blank" rel="noopener">Book a call</a>
+      <a class="btn btn-light" href="/#work">All projects</a>
+    </div>
+    <footer class="small muted">
+      <span>© 2026 Ivan Anisimov</span>
+      <nav aria-label="Elsewhere"><a>CV</a><a href="https://www.linkedin.com/in/anisivans/" target="_blank" rel="noopener">LinkedIn</a></nav>
+    </footer>
+  </section>
+</main>
+
+<div class="dock">
+<a class="float" href="https://calendly.com/ivan-grona/sync-call" target="_blank" rel="noopener"><span class="avatar" style="--s:26px;--ring:var(--ink)"><img src="/img/ivan.png" alt="" width="26" height="26"></span>Book a call</a>
+<a class="mail" aria-label="Email Ivan"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="m4 7 8 6 8-6"/></svg></a>
+</div>
+
+<script>
+/* Green "online" dot: shown Mon–Fri 08:00–20:00 Central European Time (CET/CEST), hidden otherwise. */
+(() => {
+  const check = () => {
+    const parts = new Intl.DateTimeFormat("en-GB", { timeZone: "Europe/Berlin", weekday: "short", hour: "2-digit", hourCycle: "h23" })
+      .formatToParts(new Date());
+    const get = (t) => parts.find((x) => x.type === t).value;
+    const hour = Number(get("hour"));
+    const online = !["Sat", "Sun"].includes(get("weekday")) && hour >= 8 && hour < 20;
+    document.documentElement.classList.toggle("online", online);
+  };
+  check();
+  setInterval(check, 60000);
+})();
+</script>
+</body>
+</html>
