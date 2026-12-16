@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ivan Anisimov, CV</title>
+<meta name="description" content="CV of Ivan Anisimov, fractional lead product designer for mobile apps: selected work, experience and track record.">
+<link rel="canonical" href="https://ivanux.com/cv/">
+<link rel="icon" type="image/png" sizes="64x64" href="/img/favicon.png">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  @page { size: Letter; margin: 0; }
+  :root { --ink: #171717; --muted: #6b6b6b; --line: #e8e8e6; --live: #75bf5c; }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; }
+  body { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .paper {
+    width: 8.5in; min-height: 11in; padding: 0.55in 0.62in 0.45in; background: #fff;
+    font: 400 9.6pt/1.42 "Inter Tight", -apple-system, "Helvetica Neue", Arial, sans-serif;
+    color: var(--ink); letter-spacing: -0.05pt;
+  }
+  a { color: inherit; text-decoration: none; }
+  .item b a { text-decoration: underline; text-decoration-thickness: .5pt; text-underline-offset: 2pt; text-decoration-color: rgba(23, 23, 23, .35); }
+  p { margin: 0; }
+  header { display: grid; grid-template-columns: 1fr auto; align-items: end; padding-bottom: 14pt; border-bottom: 1px solid var(--line); }
+  h1 { margin: 0; font-weight: 500; font-size: 21pt; line-height: 1.1; letter-spacing: -0.4pt; }
+  .role { margin-top: 3pt; font-size: 12pt; line-height: 1.3; }
+  .contact { text-align: right; color: var(--muted); font-size: 9pt; line-height: 1.5; }
+  .contact a { color: var(--ink); }
+  .status { display: inline-flex; align-items: center; gap: 5pt; margin-top: 7pt; font-size: 9pt; color: var(--muted); }
+  .status i { width: 6pt; height: 6pt; border-radius: 50%; background: var(--live); display: inline-block; }
+  section { display: grid; grid-template-columns: 1.18in 1fr; column-gap: 14pt; padding: 8.5pt 0; border-bottom: 1px solid var(--line); }
+  section:last-of-type { border-bottom: 0; }
+  h2 { margin: 0; font-weight: 400; font-size: 9pt; color: var(--muted); line-height: 1.55; }
+  .item + .item { margin-top: 6.5pt; }
+  .item b { font-weight: 500; }
+  .job { display: grid; grid-template-columns: 1fr 1.2in; grid-template-areas: "t w" "n ."; column-gap: 14pt; }
+  .job .t { grid-area: t; }
+  .job .when { grid-area: w; color: var(--muted); white-space: nowrap; font-size: 9pt; text-align: right; }
+  .job .note { grid-area: n; }
+  .note { color: var(--muted); }
+  /* Web page (ivanux.com/cv/): bar with a way back and the PDF; never printed */
+  .bar { display: none; }
+  @media screen {
+    body { background: #f2f2f1; font-family: "Inter Tight", -apple-system, "Helvetica Neue", Arial, sans-serif; color: var(--ink); }
+    .bar { display: flex; justify-content: space-between; align-items: center; gap: 16px; max-width: 938px; margin: 0 auto; padding: 24px 0 20px; }
+    .bar .back { display: inline-flex; align-items: center; gap: 6px; font-size: 14px; color: var(--muted); transition: color .2s ease; }
+    .bar .back:hover { color: var(--ink); }
+    .bar .btn { display: inline-flex; align-items: center; height: 40px; padding: 0 18px; border-radius: 100px; background: var(--ink); color: #fff;
+      font: 500 14px/1 "Inter Tight", -apple-system, "Helvetica Neue", Arial, sans-serif; letter-spacing: -0.1px; transition: transform .2s ease; }
+    .bar .btn:hover { transform: scale(.97); }
+    .paper { zoom: 1.15; margin: 0 auto 48px; border-radius: 10px; min-height: 0; }
+    .item b a:hover { text-decoration-color: var(--ink); }
+  }
+  @media screen and (max-width: 980px) {
+    .bar { padding: 16px 12px; }
+    .paper { zoom: 1; width: auto; margin: 0 12px 32px; padding: 28px 22px; font-size: 15px; line-height: 1.5; border-radius: 12px; }
+    header { grid-template-columns: 1fr; gap: 14px; }
+    h1 { font-size: 30px; }
+    .role { font-size: 17px; }
+    .status, .contact, h2, .job .when { font-size: 14px; }
+    .contact { text-align: left; }
+    section { grid-template-columns: 1fr; row-gap: 6px; padding: 16px 0; }
+    .item + .item { margin-top: 12px; }
+    .job { grid-template-columns: 1fr; grid-template-areas: "t" "w" "n"; }
+    .job .when { text-align: left; }
+  }
+  @media print { body { background: #fff; } }
+</style>
+</head>
+<body>
+<nav class="bar" aria-label="CV">
+  <a class="back" href="/"><svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M12 7H3M6.5 3.5 3 7l3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>Portfolio</a>
+  <a class="btn" href="/cv.pdf" download="Ivan-Anisimov-CV.pdf">Download PDF</a>
+</nav>
+<main class="paper">
+<header>
+  <div>
+    <h1>Ivan Anisimov</h1>
+    <p class="role">Fractional Lead Product Designer for Mobile Apps</p>
+    <p class="status"><i></i>Open to fractional and part-time contracts · Remote, CET, 4+ hours of US overlap</p>
+  </div>
+  <div class="contact">
+    <a href="mailto:hey@ivanux.com">hey@ivanux.com</a><br>
+    <a href="https://ivanux.com" target="_blank" rel="noopener">ivanux.com</a><br>
+    <a href="https://www.linkedin.com/in/anisivans/" target="_blank" rel="noopener">linkedin.com/in/anisivans</a>
+  </div>
+</header>
+
+<section>
+  <h2>Summary</h2>
+  <p>Product designer with 12 years of experience designing digital products for founders, the last 4 years mostly iOS and Android apps for startups. I join a team part-time and own the product design work end to end: research and UX audits, user flows, UI, design systems and developer handoff. I run my own design practice, Grona.</p>
+</section>
+
+<section>
+  <h2>Selected work</h2>
+  <div>
+    <p class="item"><b><a href="https://ivanux.com/ghost-social/" target="_blank" rel="noopener">Ghost Social, voice-first AI networking app (mobile).</a></b> Research, a UX audit and a competitor analysis, then a new IA, wireframes and a redesign: micro-step onboarding, a voice-driven home, AI profiles and anonymous voice-note matching, on a scalable UI kit.</p>
+    <p class="item"><b><a href="https://ivanux.com/heat-check/" target="_blank" rel="noopener">Heat Check, free sports prediction game (iOS, US start-up).</a></b> As product design lead, turned a rules document into 11 flows and 130 wireframes, where points replaced odds so nothing looks like betting. Handed off 94 screens in dark and light on 31 design tokens in 4 weeks, after design QA.</p>
+    <p class="item"><b><a href="https://ivanux.com/shiftolic/" target="_blank" rel="noopener">Shiftolic, healthcare staffing platform.</a></b> Designed one product across a mobile app, a web app and an admin dashboard for locum medical staff, starting from a UX audit and ending with a UI kit.</p>
+    <p class="item"><b><a href="https://ivanux.com/6-lessons/" target="_blank" rel="noopener">6 Lessons, meditation app.</a></b> Turned a teacher’s program into a product: discovery, a requirement model, user flows, wireframes and 226 high-fidelity screens, plus a design system for handoff.</p>
+    <p class="item"><b><a href="https://ivanux.com/movin/" target="_blank" rel="noopener">Movin, moving aggregator app (iOS and Android).</a></b> In 4 weeks set the UX strategy and designed a linear booking flow with an accessible, high-contrast UI and large type, AI room scanning, transparent service tiers and a clear checkout.</p>
+  </div>
+</section>
+
+<section>
+  <h2>Experience</h2>
+  <div>
+    <div class="item job">
+      <p class="t"><b>Lead Product Designer</b>, Grona (Estonia)</p>
+      <p class="when">Feb 2023 – present</p>
+      <p class="note">Mobile apps, web apps and SaaS products for startup founders, remote.</p>
+    </div>
+    <div class="item job">
+      <p class="t"><b>UX/UI Designer</b>, Ephyros (Ukraine)</p>
+      <p class="when">Dec 2023 – Dec 2024</p>
+      <p class="note">Ecommerce: UX audits, conversion rate optimisation, Shopify theme design, surveys and A/B tests.</p>
+    </div>
+    <div class="item job">
+      <p class="t"><b>UX/UI Designer</b>, Code &amp; Care (USA)</p>
+      <p class="when">Jun 2023 – Jan 2024</p>
+      <p class="note">SaaS products for education, including RevoTrac, a school management mobile app. Remote.</p>
+    </div>
+    <div class="item job">
+      <p class="t"><b>Graphic Designer</b>, Artelle (Ukraine)</p>
+      <p class="when">May 2015 – Jul 2020</p>
+    </div>
+  </div>
+</section>
+
+<section>
+  <h2>Track record</h2>
+  <p>Top Rated Plus on Upwork · 99% Job Success · 151 completed jobs · 96 client reviews</p>
+</section>
+
+<section>
+  <h2>What I do</h2>
+  <p>iOS and Android product design · UX audits · onboarding and paywalls · user flows and information architecture · wireframes and prototypes · design systems · developer handoff and design QA</p>
+</section>
+
+<section>
+  <h2>Tools</h2>
+  <p>Figma (auto layout, components, variables, prototyping) · FigJam · Framer · Loom · Notion · ClickUp · Slack · Claude for research and audits</p>
+</section>
+
+<section>
+  <h2>Education</h2>
+  <p>Master of Design (MDes), Visual Design · Kyiv National University of Culture and Arts · 2011</p>
+</section>
+
+<section>
+  <h2>Languages</h2>
+  <p>English (fluent) · Ukrainian (native)</p>
+</section>
+</main>
+</body>
+</html>
