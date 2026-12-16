@@ -136,17 +136,24 @@
 
   /* Services */
   .plans { margin-top: 44px; display: grid; gap: 12px; }
-  .plan { background: var(--card); border-radius: 18px; padding: 22px; }
+  .plan { display: flex; flex-direction: column; background: var(--card); border-radius: 18px; padding: 22px; }
+  .plan .body { flex: 1; }
   .plan .title { font-weight: 500; line-height: 20.8px; }
   .plan .big { font: 500 32px/1.12 var(--font); letter-spacing: -0.9px; margin-top: 2px; }
   .plan .per { margin-left: 8px; font: 400 15px/1 var(--font); letter-spacing: 0; color: var(--muted); }
-  .plan .desc { margin-top: 16px; }
-  .plan .note { margin-top: 10px; color: var(--muted); }
-  .plan .btn { width: 100%; margin-top: 20px; }
+  .plan .lede { margin-top: 16px; font-weight: 500; }
+  .plan .list { list-style: none; margin: 14px 0 0; padding: 0; display: grid; gap: 7px; }
+  .plan .list li { position: relative; padding-left: 17px; }
+  .plan .list li::before { content: ""; position: absolute; left: 3px; top: 10px; width: 5px; height: 5px; border-radius: 50%; background: currentColor; opacity: .4; }
+  .plan .note { margin-top: 16px; color: var(--muted); }
+  .plan .btn { width: 100%; margin-top: 22px; }
   .plan-dark { background: var(--ink); color: #fff; }
   .plan-dark .per, .plan-dark .note { color: rgba(255,255,255,.66); }
   .plan-dark .btn { background: #fff; color: var(--ink); }
   .plan-dark .btn:hover { opacity: .85; }
+  @media (min-width: 1000px) {
+    #services .plans { grid-template-columns: repeat(3, 1fr); width: min(1080px, calc(100vw - 80px)); position: relative; left: 50%; transform: translateX(-50%); }
+  }
 
   /* Contact */
   .contact { padding-top: 106px; }
@@ -413,23 +420,52 @@
     <h2 class="label" id="services-title">Services</h2>
     <div class="plans">
       <div class="plan">
-        <p class="title">Free Mini Audit</p>
-        <p class="big">$0<span class="per">short video</span></p>
-        <p class="desc">I go through your App Store page and onboarding on my phone and record a short video with 3&nbsp;things I’d fix first.</p>
+        <div class="body">
+          <p class="title">Free Mini Audit</p>
+          <p class="big">$0<span class="per">short video</span></p>
+          <p class="lede">See the 3 fixes I’d make first. You send a link, I do the rest.</p>
+          <ul class="list">
+            <li>I read your App Store page and reviews</li>
+            <li>I go through your onboarding up to the paywall on my iPhone</li>
+            <li>A 3–5 minute video: 3 things I’d fix first, and why each one costs you money</li>
+            <li>In your inbox within 2 business days</li>
+          </ul>
+          <p class="note small">I record up to 5 of these a week.</p>
+        </div>
         <a class="btn btn-light" href="#contact">Send me your app</a>
       </div>
       <div class="plan plan-dark">
-        <p class="title">UX Audit</p>
-        <p class="big">$497<span class="per">one time</span></p>
-        <p class="desc">Your store page, onboarding and paywall, plus one area you pick. The top 10 issues ranked by impact on trials and payments, a mockup of the weakest screen, a 20‑minute video and a 90-day plan. Ready in 5 business days.</p>
-        <p class="note small">Not worth $497 to you? Full refund within 14&nbsp;days.</p>
+        <div class="body">
+          <p class="title">UX Audit</p>
+          <p class="big">$497<span class="per">one time</span></p>
+          <p class="lede">Find what stops people from paying, and what to fix first.</p>
+          <ul class="list">
+            <li>Your store page, onboarding and paywall, plus one area you pick</li>
+            <li>The top 10 issues, ranked by impact on trials and payments</li>
+            <li>3 fixes your team can ship this week</li>
+            <li>A mockup of your weakest screen</li>
+            <li>A 20-minute video walkthrough and a 90&#8209;day plan</li>
+            <li>Ready in 5 business days</li>
+          </ul>
+          <p class="note small">Not worth $497 to you? Tell me within 14&nbsp;days and I’ll refund it in full. The fee counts toward your first retainer month if you start within 30&nbsp;days.</p>
+        </div>
         <a class="btn" href="https://calendly.com/ivan-grona/sync-call" target="_blank" rel="noopener">Book an audit</a>
       </div>
       <div class="plan">
-        <p class="title">Design Retainer</p>
-        <p class="big">$1,200<span class="per">a month</span></p>
-        <p class="desc">Three improvements a month to your onboarding, paywall or retention. Designed, handed off to your team, then checked in your test build. Up to 20 hours of my time.</p>
-        <p class="note small">Month to month. Three every month, or next month is free. Your audit fee counts toward the first month if you start within 30&nbsp;days.</p>
+        <div class="body">
+          <p class="title">Design Retainer</p>
+          <p class="big">$1,200<span class="per">a month</span></p>
+          <p class="lede">Three improvements to your onboarding, paywall or retention every month, without a full-time hire.</p>
+          <ul class="list">
+            <li>Each improvement designed in Figma</li>
+            <li>Handed off to your developers with a video walkthrough</li>
+            <li>Checked in your test build</li>
+            <li>A monthly review of your metrics</li>
+            <li>Up to 20 hours of my time</li>
+            <li>Month to month, no minimum term</li>
+          </ul>
+          <p class="note small">Three improvements every month, or next month is free.</p>
+        </div>
         <a class="btn btn-dark" href="https://calendly.com/ivan-grona/sync-call" target="_blank" rel="noopener">Book a call</a>
       </div>
     </div>
