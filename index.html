@@ -150,8 +150,14 @@
   .plan-dark { background: var(--ink); color: #fff; }
   .plan-dark .per, .plan-dark .note { color: rgba(255,255,255,.66); }
   .plan-dark .btn { background: #fff; color: var(--ink); }
+  .plan .alt { margin-top: 12px; text-align: center; color: var(--muted); }
+  .plan .alt a { text-decoration: underline; text-underline-offset: 3px; }
+  .plan-dark .alt { color: rgba(255,255,255,.66); }
+  .plan-dark .alt a:hover { color: #fff; }
   @media (min-width: 1000px) {
     #services .plans { grid-template-columns: repeat(3, 1fr); width: min(1080px, calc(100vw - 80px)); position: relative; left: 50%; transform: translateX(-50%); }
+    /* Кнопки в один ряд: під кнопкою UX Audit є рядок «Questions first?», тож решті карток — такий самий запас знизу. */
+    #services .plan:not(:has(.alt)) { padding-bottom: calc(22px + 12px + 19.6px); }
   }
 
   /* Contact */
@@ -452,7 +458,8 @@
           </ul>
           <p class="note small">Not worth $497 to you? Tell me within 14&nbsp;days and I’ll refund it in full. The fee counts toward your first retainer month if you start within 30&nbsp;days.</p>
         </div>
-        <a class="btn" href="https://calendly.com/ivan-grona/sync-call" target="_blank" rel="noopener">Book an audit</a>
+        <a class="btn" href="https://buy.stripe.com/6oUdRaebp5Mqexr3UienS00">Get the UX Audit</a>
+        <p class="alt small"><a href="https://calendly.com/ivan-grona/sync-call" target="_blank" rel="noopener">Questions first? Book a 20-minute call</a></p>
       </div>
       <div class="plan">
         <div class="body">
